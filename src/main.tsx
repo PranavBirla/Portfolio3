@@ -10,6 +10,11 @@ import '@/lib/gsap';
 
 import App from './App';
 
+console.log(
+  'PostHog token present:',
+  Boolean(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN)
+);
+
 // Initialize PostHog
 posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   api_host: import.meta.env.VITE_POSTHOG_HOST,

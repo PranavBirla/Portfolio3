@@ -16,7 +16,7 @@ import { HeroSection } from '@/components/sections/Hero';
 import { ProjectsSection } from '@/components/sections/Projects';
 import { SkillsSection } from '@/components/sections/Skills';
 import { OverlayProvider, useOverlay } from '@/context/OverlayContext';
-import { useActiveSection, useLenis } from '@/hooks';
+import { useActiveSection, useLenis, useSectionAnalytics } from '@/hooks';
 
 // Lazy-load interactive piano modal & Web Audio synth only when opened
 const LazyPianoModal = lazy(() => import('@/components/overlays/PianoModal'));
@@ -27,6 +27,7 @@ function PortfolioShell() {
 
   // Single global Lenis smooth-scroll controller synchronized with GSAP ScrollTrigger
   useLenis(isAnyOverlayOpen);
+  useSectionAnalytics();
 
   return (
     <>
