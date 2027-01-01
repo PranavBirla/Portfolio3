@@ -1,10 +1,8 @@
 import type { ContactConfig } from '@/types/portfolio';
 
-const envEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
-
 export const contactConfig: ContactConfig = {
   headline: 'HAVE SOMETHING INTERESTING IN MIND?',
-  formspreeEndpoint: envEndpoint && envEndpoint.length > 0 ? envEndpoint : null,
+  formspreeEndpoint: 'https://formspree.io/f/xvzyywvo',
   fields: {
     name: {
       label: 'Your Name',
@@ -22,7 +20,7 @@ export const contactConfig: ContactConfig = {
   messages: {
     submitLabel: 'Send Message',
     submittingLabel: 'Sending...',
-    success: 'Message received. I will get back to you soon.',
+    success: "Your message has been sent successfully. I'll get back to you soon.",
     error: 'Something went wrong while sending your message. Please try again or email directly.',
     unconfigured: 'Form endpoint is not configured yet. Please reach out via email directly.',
   },

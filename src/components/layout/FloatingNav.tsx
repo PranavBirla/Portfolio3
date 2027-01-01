@@ -5,6 +5,7 @@ import { siteConfig } from '@/config/site';
 import { useFocusTrap, usePrefersReducedMotion } from '@/hooks';
 import type { NavTone } from '@/hooks';
 import { cn } from '@/lib/cn';
+import { gsap } from '@/lib/gsap';
 import { smoothScrollToSection } from '@/lib/smoothScroll';
 import type { SectionId } from '@/types/portfolio';
 
@@ -34,6 +35,8 @@ const drawerSurfaceStyles: Record<NavTone, string> = {
 export function FloatingNav({ activeSection, tone }: FloatingNavProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  const desktopNavListRef = useRef<HTMLUListElement>(null);
+  const activeIndicatorRef = useRef<HTMLSpanElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const isOnColor = tone !== 'light';
 
@@ -60,6 +63,33 @@ export function FloatingNav({ activeSection, tone }: FloatingNavProps) {
       mediaQuery.removeEventListener('change', handleDesktopChange);
     };
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    const list = desktopNavListRef.current;
+    const indicator = activeIndicatorRef.current;
+    if (!list || !indicator) {
+      return;
+    }
+
+    const activeLink = list.querySelector<HTMLAnchorElement>(
+      `[data-nav-item="${activeSection}"]`,
+    );
+
+    if (!activeLink) {
+      gsap.to(indicator, { opacity: 0, duration: reducedMotion ? 0 : 0.18, ease: 'power2.out' });
+      return;
+    }
+
+    const listRect = list.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    gsap.to(indicator, {
+      x: linkRect.left - listRect.left + linkRect.width * 0.28,
+      width: linkRect.width * 0.44,
+      opacity: 1,
+      duration: reducedMotion ? 0 : 0.28,
+      ease: 'power3.out',
+    });
+  }, [activeSection, reducedMotion]);
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: SectionId) => {
     event.preventDefault();
@@ -109,13 +139,20 @@ export function FloatingNav({ activeSection, tone }: FloatingNavProps) {
             className={cn('h-4 w-px', isOnColor ? 'bg-white/25' : 'bg-border-hairline')}
           />
 
-          <ul className="flex items-center gap-1" role="list">
+          <ul ref={desktopNavListRef} className="relative flex items-center gap-1" role="list">
+            <span
+              ref={activeIndicatorRef}
+              aria-hidden="true"
+              className="absolute bottom-[3px] left-0 h-[2px] origin-left rounded-full bg-accent opacity-0"
+              style={{ width: 0 }}
+            />
             {navigationItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    data-nav-item={item.id}
                     data-cursor="interactive"
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(event) => handleNavClick(event, item.id)}

@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import { Button, Icon } from '@/components/ui';
 import { contactConfig } from '@/config/contact';
 import { siteConfig } from '@/config/site';
@@ -10,8 +11,6 @@ import {
   type ContactFormValues,
 } from '@/lib/validation';
 
-type FormStatus = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured';
-
 const initialValues: ContactFormValues = {
   name: '',
   email: '',
@@ -19,12 +18,12 @@ const initialValues: ContactFormValues = {
 };
 
 const fieldBaseClass =
-  'w-full rounded-md border border-white/12 bg-white/[0.07] px-4 py-3.5 font-body text-base text-white placeholder:text-white/45 transition-[border-color,background-color,box-shadow] duration-200 focus:border-white/35 focus:bg-white/[0.09] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef675b] disabled:opacity-60';
+  'w-full rounded-md border border-white/12 bg-white/[0.07] px-4 py-3.5 font-body text-base text-white placeholder:text-white/45 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:border-white/20 focus:border-white/35 focus:bg-white/[0.09] focus:shadow-[0_8px_24px_rgba(0,0,0,.12)] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef675b] disabled:opacity-60';
 
 /**
  * Accessible Formspree contact form with client-side validation,
  * honeypot spam protection (_gotcha), and explicit states:
- * idle | submitting | success | error | unconfigured.
+ * idle | submitting | success | field/server error.
  */
 export function ContactForm() {
   const nameId = useId();
@@ -38,11 +37,18 @@ export function ContactForm() {
   const [values, setValues] = useState<ContactFormValues>(initialValues);
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [status, setStatus] = useState<FormStatus>('idle');
-  const [serverFeedback, setServerFeedback] = useState<string | null>(null);
+  const [honeypotSuccess, setHoneypotSuccess] = useState(false);
+  const [state, handleFormSubmit, resetFormspree] = useForm('xvzyywvo');
 
-  const isSubmitting = status === 'submitting';
-  const endpoint = contactConfig.formspreeEndpoint;
+  const isSubmitting = state.submitting;
+
+  useEffect(() => {
+    if (state.succeeded) {
+      setValues(initialValues);
+      setHoneypot('');
+      setErrors({});
+    }
+  }, [state.succeeded]);
 
   const updateField = <K extends keyof ContactFormValues>(
     field: K,
@@ -56,10 +62,6 @@ export function ContactForm() {
         return next;
       });
     }
-    if (status === 'error' || status === 'unconfigured') {
-      setStatus('idle');
-      setServerFeedback(null);
-    }
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -67,7 +69,7 @@ export function ContactForm() {
 
     // Silently short-circuit automated honeypot submissions
     if (honeypot.trim().length > 0) {
-      setStatus('success');
+      setHoneypotSuccess(true);
       setValues(initialValues);
       return;
     }
@@ -75,71 +77,22 @@ export function ContactForm() {
     const validationErrors = validateContactForm(values);
     if (hasValidationErrors(validationErrors)) {
       setErrors(validationErrors);
-      setStatus('idle');
-      setServerFeedback(null);
       return;
     }
 
     setErrors({});
-
-    if (!endpoint) {
-      setStatus('unconfigured');
-      setServerFeedback(contactConfig.messages.unconfigured);
-      return;
-    }
-
-    setStatus('submitting');
-    setServerFeedback(null);
-
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          message: values.message.trim(),
-          _gotcha: honeypot,
-        }),
-      });
-
-      if (!response.ok) {
-        let message = contactConfig.messages.error;
-        try {
-          const payload = (await response.json()) as {
-            errors?: Array<{ message?: string }>;
-          };
-          const firstMessage = payload.errors?.[0]?.message;
-          if (firstMessage && firstMessage.trim().length > 0) {
-            message = firstMessage;
-          }
-        } catch {
-          // Retain default error copy when response body is non-JSON
-        }
-        setStatus('error');
-        setServerFeedback(message);
-        return;
-      }
-
-      setStatus('success');
-      setValues(initialValues);
-      setHoneypot('');
-    } catch {
-      setStatus('error');
-      setServerFeedback(contactConfig.messages.error);
-    }
+    await handleFormSubmit(event);
   };
 
   const handleResetSuccess = () => {
-    setStatus('idle');
-    setServerFeedback(null);
+    resetFormspree();
+    setHoneypotSuccess(false);
     setErrors({});
+    setValues(initialValues);
+    setHoneypot('');
   };
 
-  if (status === 'success') {
+  if (state.succeeded || honeypotSuccess) {
     return (
       <div
         role="status"
@@ -251,6 +204,12 @@ export function ContactForm() {
               {errors.name}
             </p>
           ) : null}
+          <ValidationError
+            prefix="Name"
+            field="name"
+            errors={state.errors}
+            className="font-body text-xs font-medium text-[#ef8b85]"
+          />
         </div>
 
         <div className="flex flex-col gap-2">
@@ -289,6 +248,12 @@ export function ContactForm() {
               {errors.email}
             </p>
           ) : null}
+          <ValidationError
+            prefix="Email"
+            field="email"
+            errors={state.errors}
+            className="font-body text-xs font-medium text-[#ef8b85]"
+          />
         </div>
       </div>
 
@@ -329,32 +294,22 @@ export function ContactForm() {
             {errors.message}
           </p>
         ) : null}
+        <ValidationError
+          prefix="Message"
+          field="message"
+          errors={state.errors}
+          className="font-body text-xs font-medium text-[#ef8b85]"
+        />
       </div>
 
-      {/* Explicit Unconfigured Notice when VITE_FORMSPREE_ENDPOINT is absent */}
-      {!endpoint && status === 'idle' ? (
-        <p
-          role="status"
-          aria-live="polite"
-          className="rounded-md border border-border-hairline bg-bg-primary px-4 py-3 font-body text-xs leading-relaxed text-text-muted"
-        >
-          {contactConfig.messages.unconfigured}
-        </p>
-      ) : null}
-
-      {/* Error / Unconfigured Submit Feedback */}
-      {(status === 'error' || status === 'unconfigured') && serverFeedback ? (
+      {/* Submission-level server feedback */}
+      {state.errors ? (
         <div
           role="alert"
           aria-live="assertive"
-          className={cn(
-            'rounded-md border px-4 py-3 font-body text-sm leading-relaxed',
-            status === 'error'
-              ? 'border-[#A62626]/40 bg-[#FDF2F2] text-[#7A1B1B]'
-              : 'border-border-strong bg-bg-primary text-text-primary',
-          )}
+          className="rounded-md border border-[#A62626]/40 bg-[#2A1717] px-4 py-3 font-body text-sm leading-relaxed text-[#ef8b85]"
         >
-          {serverFeedback}{' '}
+          {contactConfig.messages.error}{' '}
           <a
             href={`mailto:${siteConfig.email}`}
             data-cursor="interactive"
@@ -378,7 +333,7 @@ export function ContactForm() {
           type="submit"
           disabled={isSubmitting}
           data-cursor="button"
-          className="group flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-transparent bg-[#b93631] px-6 font-body text-sm font-bold uppercase tracking-[0.12em] text-white transition-[background-color,transform,opacity] duration-200 hover:bg-[#cf453f] disabled:pointer-events-none disabled:opacity-45"
+          className="group flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-transparent bg-[#b93631] px-6 font-body text-sm font-bold uppercase tracking-[0.12em] text-white transition-[background-color,transform,opacity,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#cf453f] hover:shadow-[0_10px_24px_rgba(179,42,34,.22)] active:translate-y-0 disabled:pointer-events-none disabled:opacity-45"
         >
           <span>
             {isSubmitting

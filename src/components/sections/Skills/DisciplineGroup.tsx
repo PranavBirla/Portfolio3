@@ -27,7 +27,7 @@ export function DisciplineGroup({
     <div
       data-skill-reveal
       className={cn(
-        'group border-t border-border-hairline transition-colors duration-200',
+        'group border-t border-border-hairline transition-[background-color,border-color] duration-300 hover:bg-bg-primary/35',
         isLast && 'border-b',
         isExpanded && 'bg-bg-primary/55',
       )}
@@ -86,7 +86,7 @@ export function DisciplineGroup({
           {discipline.technologies.map((tech, index) => (
             <span
               key={tech}
-              className="inline-flex items-center gap-2.5 font-body text-sm font-medium text-text-primary sm:text-[0.95rem]"
+              className="inline-flex items-center gap-2.5 rounded-sm px-1 py-0.5 font-body text-sm font-medium text-text-primary transition-[color,background-color,transform] duration-200 hover:-translate-y-px hover:bg-bg-primary hover:text-accent sm:text-[0.95rem]"
             >
               <span>{tech}</span>
               {index < discipline.technologies.length - 1 ? (

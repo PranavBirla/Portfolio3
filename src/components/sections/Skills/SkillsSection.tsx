@@ -33,13 +33,15 @@ export function SkillsSection() {
         }
 
         // Single calm group reveal instead of noisy per-pill animation
+        const groups = gsap.utils.toArray<HTMLElement>('[data-skill-reveal]', list);
         gsap.fromTo(
-          list,
-          { opacity: 0, y: 18 },
+          groups,
+          { opacity: 0, y: 12 },
           {
             opacity: 1,
             y: 0,
             duration: 0.7,
+            stagger: 0.08,
             ease: EASE.editorial,
             clearProps: 'transform,opacity',
             scrollTrigger: {

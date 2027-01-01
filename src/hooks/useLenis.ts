@@ -57,8 +57,17 @@ export function useLenis(isPaused: boolean): void {
       });
     }
 
+    const refreshOnLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refreshOnLoad);
+    document.querySelectorAll<HTMLImageElement>('img').forEach((image) => {
+      if (!image.complete) {
+        image.addEventListener('load', refreshOnLoad, { once: true });
+      }
+    });
+
     return () => {
       cancelled = true;
+      window.removeEventListener('load', refreshOnLoad);
       gsap.ticker.remove(handleTicker);
       lenis.off('scroll', handleScroll);
       lenis.destroy();

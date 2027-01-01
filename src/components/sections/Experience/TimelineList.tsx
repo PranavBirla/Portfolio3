@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { cn } from '@/lib/cn';
+import { gsap, MOTION_QUERIES, useGSAP } from '@/lib/gsap';
 import type { ExperienceEntry } from '@/types/portfolio';
 
 export interface TimelineListProps {
@@ -11,11 +13,65 @@ export interface TimelineListProps {
  * responsibilities, or impact metrics.
  */
 export function TimelineList({ entries }: TimelineListProps) {
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const timeline = timelineRef.current;
+      if (!timeline) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_QUERIES.reducedMotion, () => {
+        gsap.set('[data-timeline-line], [data-timeline-node]', { clearProps: 'transform,opacity,scale' });
+      });
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const line = timeline.querySelector<HTMLElement>('[data-timeline-line]');
+        if (line) {
+          gsap.fromTo(
+            line,
+            { scaleY: 0, transformOrigin: 'top center' },
+            {
+              scaleY: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: timeline,
+                start: 'top 76%',
+                end: 'bottom 38%',
+                scrub: 1,
+              },
+            },
+          );
+        }
+
+        const nodes = gsap.utils.toArray<HTMLElement>('[data-timeline-node]', timeline);
+        nodes.forEach((node) => {
+          const row = node.closest<HTMLElement>('[data-timeline-row]');
+          gsap.set(node, { scale: 0.72, opacity: 0.45 });
+          gsap.to(node, {
+            scale: 1,
+            opacity: 1,
+            duration: 0.28,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: row ?? node,
+              start: 'top 72%',
+              toggleActions: 'play reverse play reverse',
+            },
+          });
+        });
+      });
+    },
+    { scope: timelineRef },
+  );
+
   return (
-    <div className="relative flex flex-col">
+    <div ref={timelineRef} className="relative flex flex-col">
       {/* Continuous vertical editorial hairline on tablet/desktop */}
       <span
         aria-hidden="true"
+        data-timeline-line
         className="pointer-events-none absolute top-3 bottom-3 left-[7px] hidden w-px bg-border-hairline md:block"
       />
 
@@ -27,14 +83,16 @@ export function TimelineList({ entries }: TimelineListProps) {
             <li
               key={entry.id}
               data-exp-reveal
+              data-timeline-row
               className={cn(
-                'relative grid gap-4 border-t border-border-hairline py-8 sm:py-10 md:grid-cols-12 md:gap-8 md:pl-10',
+                'group/timeline relative grid gap-4 border-t border-border-hairline py-8 transition-[border-color,background-color] duration-300 sm:py-10 md:grid-cols-12 md:gap-8 md:pl-10 md:hover:bg-bg-secondary/35',
                 index === entries.length - 1 && 'border-b',
               )}
             >
               {/* Timeline milestone dot */}
               <span
                 aria-hidden="true"
+                data-timeline-node
                 className="absolute top-11 left-[2px] hidden h-[11px] w-[11px] rounded-full border-2 border-bg-primary bg-accent md:block"
               />
 

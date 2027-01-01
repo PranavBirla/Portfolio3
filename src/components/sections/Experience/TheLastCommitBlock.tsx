@@ -88,6 +88,33 @@ export function TheLastCommitBlock({ data }: TheLastCommitBlockProps) {
           };
         },
       );
+
+      mm.add(MOTION_QUERIES.reducedMotion, () => {
+        gsap.set('[data-tlc-atmosphere], [data-tlc-stage], [data-tlc-ring]', {
+          clearProps: 'transform,opacity',
+        });
+      });
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const atmosphere = block.querySelector<HTMLElement>('[data-tlc-atmosphere]');
+        if (atmosphere) {
+          gsap.fromTo(
+            atmosphere,
+            { y: -8, opacity: 0.92 },
+            {
+              y: 10,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: block,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            },
+          );
+        }
+      });
     },
     { scope: blockRef },
   );
@@ -101,6 +128,7 @@ export function TheLastCommitBlock({ data }: TheLastCommitBlockProps) {
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_44%,rgba(255,255,255,0.055),transparent_28%),linear-gradient(135deg,#090909_0%,#101010_54%,#090909_100%)]"
+        data-tlc-atmosphere
       />
       <div
         aria-hidden="true"
@@ -189,7 +217,7 @@ export function TheLastCommitBlock({ data }: TheLastCommitBlockProps) {
                     type="button"
                     data-cursor="interactive"
                     onClick={() => openProjectModal(product.id)}
-                    className="group inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/[0.10] bg-[#141414] px-4 py-1.5 font-body text-sm font-medium text-[#F5F5F0] transition-[background-color,border-color,transform] duration-200 hover:border-[#F36631]/55 hover:bg-[#1D1D1D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36631]"
+                    className="group inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/[0.10] bg-[#141414] px-4 py-1.5 font-body text-sm font-medium text-[#F5F5F0] transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#F36631]/55 hover:bg-[#1D1D1D] hover:shadow-[0_8px_20px_rgba(0,0,0,.24)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36631]"
                   >
                     <span>{displayName}</span>
                     <Icon

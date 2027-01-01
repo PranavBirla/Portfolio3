@@ -29,8 +29,8 @@ function PianoKeyTrigger({ onClick }: { onClick: () => void }) {
         <span className="h-full flex-1 rounded-[1px] bg-white transition-transform duration-150 group-hover:translate-y-[1px]" />
         <span className="h-full flex-1 rounded-[1px] bg-white transition-transform duration-150 delay-75 group-hover:translate-y-[1px]" />
         <span className="h-full flex-1 rounded-[1px] bg-white transition-transform duration-150 delay-150 group-hover:translate-y-[1px]" />
-        <span className="absolute top-0 left-[25%] h-[58%] w-[19%] rounded-b-[2px] bg-text-primary transition-colors group-hover:bg-accent" />
-        <span className="absolute top-0 left-[56%] h-[58%] w-[19%] rounded-b-[2px] bg-text-primary" />
+        <span className="absolute top-0 left-[25%] h-[58%] w-[19%] rounded-b-[2px] bg-text-primary transition-colors duration-200 group-hover:bg-accent" />
+        <span className="absolute top-0 left-[56%] h-[58%] w-[19%] rounded-b-[2px] bg-text-primary transition-colors duration-200 group-hover:bg-accent" />
       </span>
 
       <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-text-primary">
@@ -60,12 +60,12 @@ export function InterestBlockRenderer({ blocks, onOpenPiano }: InterestBlockRend
           <li
             key={item.id}
             className={cn(
-              'flex flex-wrap items-center justify-between gap-4 border-t border-border-hairline py-5 sm:py-6',
+              'group/interest flex flex-wrap items-center justify-between gap-4 border-t border-border-hairline py-5 transition-[background-color,border-color] duration-300 hover:bg-bg-secondary/45 sm:px-2 sm:py-6',
               index === interestItems.length - 1 && 'border-b',
             )}
           >
             <div className="flex items-baseline gap-4 sm:gap-6">
-              <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.08em] text-text-muted">
+              <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.08em] text-text-muted transition-colors duration-200 group-hover/interest:text-accent">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="font-display text-[clamp(1.5rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-text-primary">

@@ -172,8 +172,8 @@ export function ProjectCarouselMobile({
             className={cn(
               'relative flex w-[84vw] max-w-[390px] shrink-0 snap-center flex-col overflow-hidden rounded-lg border text-left transition-[border-color,background-color,opacity,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
               isActive
-                ? 'border-text-primary/20 bg-white opacity-100 shadow-subtle'
-                : 'border-border-hairline bg-[#FDFDF9] opacity-78',
+                ? 'border-[#F36631]/35 bg-[#111111] opacity-100 shadow-[0_16px_40px_rgba(0,0,0,.45)]'
+                : 'border-white/10 bg-[#0A0A0A] opacity-78',
             )}
           >
             <span
@@ -186,19 +186,18 @@ export function ProjectCarouselMobile({
 
             <div className="p-3 pb-0">
               <MediaFrame
-                asset={project.thumbnail}
+                asset={{
+                  fallbackSrc: `/images/projects/${project.id}_cylinderImage.png`,
+                  alt: `${project.name} cylindrical showcase`,
+                  width: 1600,
+                  height: 1000,
+                  objectFit: 'cover',
+                }}
                 placeholderLabel={primaryMedia?.placeholderLabel ?? project.name}
                 placeholderMeta={project.index}
                 placeholderVariant={primaryMedia?.kind === 'video' ? 'video' : 'project'}
-                aspectRatio={primaryMedia?.kind === 'image' ? primaryMedia.placeholderRatio : '16 / 9'}
-                className={cn(
-                  'rounded-md bg-[#EFECE5]',
-                  project.id === 'gridsift'
-                    ? 'mx-auto h-[300px] w-[205px]'
-                    : project.id === 'tlc-bot'
-                      ? 'h-[190px] w-full'
-                      : 'h-[190px] w-full',
-                )}
+                aspectRatio="16 / 10"
+                className="h-auto w-full rounded-md bg-[#111111]"
               />
             </div>
 
@@ -215,7 +214,7 @@ export function ProjectCarouselMobile({
                       : 'Demo'}
                 </Badge>
               </div>
-              <span className="font-display text-lg font-bold tracking-[-0.02em] text-text-primary">
+              <span className="font-display text-lg font-bold tracking-[-0.02em] text-[#F7F4EC]">
                 {project.name}
               </span>
               <span className="font-body text-xs text-text-muted">{project.category}</span>

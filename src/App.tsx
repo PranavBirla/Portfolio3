@@ -4,6 +4,8 @@ import {
   FloatingNav,
   Footer,
   ScrollProgressBar,
+  SectionCounter,
+  EdgeVisualSystem,
   SkipLink,
 } from '@/components/layout';
 import { ProjectDetailModal } from '@/components/overlays';
@@ -30,8 +32,10 @@ function PortfolioShell() {
     <>
       <SkipLink />
       <ScrollProgressBar />
+      <SectionCounter activeSection={activeSection} />
+      <EdgeVisualSystem activeSection={activeSection} tone={navTone} />
       <FloatingNav activeSection={activeSection} tone={navTone} />
-      <CustomCursor />
+      <CustomCursor activeSection={activeSection} />
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />

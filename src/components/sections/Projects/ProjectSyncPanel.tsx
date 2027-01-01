@@ -1,4 +1,5 @@
-import { Badge, Button, Icon, statusToBadgeTone } from '@/components/ui';
+import { useRef } from 'react';
+import { Badge, Icon, statusToBadgeTone } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { ProjectItem } from '@/types/portfolio';
 
@@ -29,14 +30,35 @@ export function ProjectSyncPanel({
 
   const isFirst = activeIndex === 0;
   const isLast = activeIndex === projects.length - 1;
+  const viewButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleMagneticMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (!window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
+    const button = viewButtonRef.current;
+    if (!button) {
+      return;
+    }
+    const rect = button.getBoundingClientRect();
+    const x = event.clientX - (rect.left + rect.width / 2);
+    const y = event.clientY - (rect.top + rect.height / 2);
+    button.style.transform = `translate3d(${(x * 0.14).toFixed(2)}px, ${(y * 0.14).toFixed(2)}px, 0)`;
+  };
+
+  const resetMagneticButton = () => {
+    if (viewButtonRef.current) {
+      viewButtonRef.current.style.transform = 'translate3d(0, 0, 0)';
+    }
+  };
 
   return (
     <div className="editorial-container">
-      <div className="flex flex-col gap-6 border-t border-border-hairline pt-6 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div className="flex flex-col gap-3 border-t border-white/10 pt-4 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
         {/* Active Product Copy */}
         <div
           key={project.id}
-          className="animate-panel-reveal flex flex-col gap-3 lg:col-span-7"
+          className="animate-panel-reveal flex flex-col gap-2 lg:col-span-7"
           aria-live="polite"
         >
           <div className="flex flex-wrap items-center gap-3">
@@ -51,7 +73,7 @@ export function ProjectSyncPanel({
             </span>
           </div>
 
-          <h3 className="font-display-tight text-[clamp(1.65rem,3vw,2.5rem)] font-bold text-text-primary">
+          <h3 className="font-display-tight text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#F7F4EC]">
             {project.name}
           </h3>
 
@@ -77,14 +99,20 @@ export function ProjectSyncPanel({
         {/* Synchronized Controls & Primary CTA */}
         <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
           <div className="flex flex-wrap items-center gap-3">
-            <Button
-              variant="primary"
-              size="md"
+            <button
+              ref={viewButtonRef}
+              type="button"
+              data-cursor="button"
               onClick={() => onOpenProject(project.id)}
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagneticButton}
+              onBlur={resetMagneticButton}
+              className="group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-pill border border-white/20 bg-black/30 px-5 py-2.5 font-body text-sm font-semibold text-[#F7F4EC] transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#F36631] hover:border-[#F36631]/70 hover:bg-[#F36631]/12 hover:shadow-[0_0_22px_rgba(243,102,49,0.12)]"
             >
-              View Product
+              <span className="absolute inset-0 scale-x-0 bg-[#F36631]/12 transition-transform duration-300 group-hover:scale-x-100 origin-left" />
+              <span className="relative">View Product</span>
               <Icon name="arrow-up-right" size={16} />
-            </Button>
+            </button>
 
             <div className="flex items-center gap-2" role="group" aria-label="Product navigation">
               <button
@@ -93,7 +121,7 @@ export function ProjectSyncPanel({
                 onClick={onPrev}
                 disabled={isFirst}
                 aria-label="Previous product"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-border-strong bg-white text-text-primary transition-colors hover:bg-bg-secondary disabled:pointer-events-none disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-white/15 bg-black/30 text-[#F7F4EC] transition-colors hover:border-[#F36631]/60 hover:bg-[#F36631]/10 disabled:pointer-events-none disabled:opacity-35"
               >
                 <Icon name="arrow-left" size={17} />
               </button>
@@ -103,7 +131,7 @@ export function ProjectSyncPanel({
                 onClick={onNext}
                 disabled={isLast}
                 aria-label="Next product"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-border-strong bg-white text-text-primary transition-colors hover:bg-bg-secondary disabled:pointer-events-none disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-white/15 bg-black/30 text-[#F7F4EC] transition-colors hover:border-[#F36631]/60 hover:bg-[#F36631]/10 disabled:pointer-events-none disabled:opacity-35"
               >
                 <Icon name="arrow-right" size={17} />
               </button>
