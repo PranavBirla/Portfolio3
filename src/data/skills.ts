@@ -10,7 +10,7 @@ export const skillsData: readonly SkillDiscipline[] = [
     index: '01',
     title: 'Frontend Engineering',
     summary: 'Responsive interfaces, semantic markup and maintainable client architecture.',
-    technologies: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
+    technologies: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
     id: 'backend',

@@ -67,7 +67,6 @@ export interface ProjectSubProduct {
 
 export interface ProjectItem {
   id: string;
-  index: string;
   slug: string;
   name: string;
   category: string;

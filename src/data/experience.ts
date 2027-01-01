@@ -1,14 +1,11 @@
 import type { ExperienceEntry } from '@/types/portfolio';
 
-/**
- * Sourced from docs/01-MASTER-PRD.md (§6.2).
- * Exact employment dates and responsibility bullets await owner confirmation.
- */
+/** Employment details confirmed by the portfolio owner. */
 export const experienceData: readonly ExperienceEntry[] = [
   {
     id: 'wedeption',
     organization: 'Wedeption',
-    role: 'Frontend Developer',
+    role: 'Frontend Developer Engineer Intern',
     duration: '3 months',
     dateRange: null,
     description: null,
@@ -17,7 +14,7 @@ export const experienceData: readonly ExperienceEntry[] = [
   {
     id: 'saralone',
     organization: 'SaralOne',
-    role: 'Backend Developer',
+    role: 'Backend Developer Engineer Intern',
     duration: '6 months',
     dateRange: null,
     description: null,

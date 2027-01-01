@@ -194,7 +194,7 @@ export function ProjectCarouselMobile({
                   objectFit: 'cover',
                 }}
                 placeholderLabel={primaryMedia?.placeholderLabel ?? project.name}
-                placeholderMeta={project.index}
+                placeholderMeta={String(index + 1).padStart(2, '0')}
                 placeholderVariant={primaryMedia?.kind === 'video' ? 'video' : 'project'}
                 aspectRatio="16 / 10"
                 className="h-auto w-full rounded-md bg-[#111111]"
@@ -204,7 +204,7 @@ export function ProjectCarouselMobile({
             <div className="flex flex-col gap-2 p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="tabular-nums font-mono text-[0.7rem] font-semibold text-text-muted">
-                  {project.index} / 0{projects.length}
+                  {String(index + 1).padStart(2, '0')} / 0{projects.length}
                 </span>
                 <Badge tone={statusToBadgeTone(project.status)} withDot>
                   {project.status === 'live'

@@ -21,7 +21,7 @@ export function ProjectsSection() {
   const isGalleryViewport = useMediaQuery('(min-width: 900px)');
   const reducedMotion = usePrefersReducedMotion();
   const { isAnyOverlayOpen, openProjectModal } = useOverlay();
-  const galleryProjects = projectsData.filter((project) => project.id !== 'ai-agents');
+  const galleryProjects = projectsData;
 
   const [mobileIndex, setMobileIndex] = useState(0);
 

@@ -63,7 +63,7 @@ export function ProjectSyncPanel({
         >
           <div className="flex flex-wrap items-center gap-3">
             <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.1em] text-text-muted">
-              {project.index} / 0{projects.length}
+              {String(activeIndex + 1).padStart(2, '0')} / 0{projects.length}
             </span>
             <Badge tone={statusToBadgeTone(project.status)} withDot>
               {project.statusLabel}
@@ -152,7 +152,7 @@ export function ProjectSyncPanel({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`${item.index} ${item.name}`}
+                  aria-label={`${String(index + 1).padStart(2, '0')} ${item.name}`}
                   onClick={() => onSelectIndex(index)}
                   className={cn(
                     'h-2 rounded-pill transition-[width,background-color] duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',

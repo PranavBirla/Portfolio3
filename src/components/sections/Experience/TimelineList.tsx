@@ -142,9 +142,7 @@ export function TimelineList({ entries }: TimelineListProps) {
                 ) : null}
 
                 {!hasDetails ? (
-                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-text-muted">
-                    Dates &amp; role notes reserved
-                  </p>
+                  null
                 ) : null}
               </div>
             </li>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Badge, Button, Icon, MediaFrame, statusToBadgeTone } from '@/components/ui';
 import { useOverlay } from '@/context/OverlayContext';
-import { getProjectById } from '@/data/projects';
+import { getProjectById, getProjectDisplayNumber } from '@/data/projects';
 import { useFocusTrap, usePrefersReducedMotion } from '@/hooks';
 import { EASE, gsap } from '@/lib/gsap';
 import type { ProjectItem } from '@/types/portfolio';
@@ -201,7 +201,7 @@ export function ProjectDetailModal() {
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border-hairline bg-bg-primary px-5 py-4 sm:px-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.08em] text-text-muted">
-              {renderedProject.index}
+              {getProjectDisplayNumber(renderedProject)}
             </span>
             <span aria-hidden="true" className="h-3.5 w-px bg-border-strong" />
             <Badge tone={statusToBadgeTone(renderedProject.status)} withDot>
@@ -267,11 +267,7 @@ export function ProjectDetailModal() {
                     </Button>
                   ))}
                 </div>
-              ) : (
-                <p className="font-body text-xs font-medium text-text-muted">
-                  External links will be added as development progresses.
-                </p>
-              )}
+              ) : null}
             </div>
 
             {/* Media Showcase Slot */}
@@ -280,7 +276,7 @@ export function ProjectDetailModal() {
                 <MediaFrame
                   asset={primaryMedia.kind === 'image' ? primaryMedia.asset : primaryMedia.poster}
                   placeholderLabel={primaryMedia.placeholderLabel}
-                  placeholderMeta={renderedProject.index}
+                  placeholderMeta={getProjectDisplayNumber(renderedProject)}
                   placeholderVariant={primaryMedia.kind === 'video' ? 'video' : 'project'}
                   aspectRatio={primaryMedia.placeholderRatio}
                 />
@@ -290,7 +286,7 @@ export function ProjectDetailModal() {
               </div>
             ) : null}
 
-            {/* Sub-products showcase (AEGIS & THEO for AI Agents) */}
+            {/* Optional sub-product showcase */}
             {renderedProject.subProducts && renderedProject.subProducts.length > 0 ? (
               <div className="flex flex-col gap-4">
                 <h3 className="text-eyebrow">Featured Agents</h3>
@@ -337,22 +333,7 @@ export function ProjectDetailModal() {
                   </div>
                 ) : null}
               </div>
-            ) : (
-              <div className="grid gap-6 border-t border-border-hairline pt-7 md:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-eyebrow">Problem &amp; Solution</h3>
-                  <p className="font-body text-sm leading-relaxed text-text-muted">
-                    Detailed write-up pending owner input.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-eyebrow">Features &amp; Stack</h3>
-                  <p className="font-body text-sm leading-relaxed text-text-muted">
-                    Key highlights and exact stack list pending owner input.
-                  </p>
-                </div>
-              </div>
-            )}
+            ) : null}
 
             {/* Key Features & Technologies (when populated) */}
             {hasFeatures || hasTech ? (

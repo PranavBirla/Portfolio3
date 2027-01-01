@@ -151,7 +151,7 @@ export function ProductGalleryPerspective({
                     </Badge>
                   </div>
                   <span className="tabular-nums shrink-0 font-mono text-xs font-semibold text-white/60">
-                    {project.index} / 06
+                    {String(index + 1).padStart(2, '0')} / 0{projects.length}
                   </span>
                 </div>
               </button>

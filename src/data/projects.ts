@@ -1,33 +1,41 @@
 import type { ProjectItem } from '@/types/portfolio';
 
 /**
- * Centralized product catalog sourced strictly from docs/01-MASTER-PRD.md (§5.6)
- * and owner-supplied URLs. Do not invent metrics, customer counts, achievements,
- * or unverified descriptions.
+ * Centralized project catalog. Project numbers are derived from array position.
+ * Descriptions include only owner-confirmed implementations and product scope.
  */
 export const projectsData: readonly ProjectItem[] = [
   {
     id: 'keinote',
-    index: '02',
     slug: 'keinote',
     name: 'Keinote',
     category: 'Creative Development / Web Application',
     status: 'live',
     statusLabel: 'Live',
     shortDescription:
-      'A browser-based virtual piano for playing expressive music through touch, mouse and physical keyboard.',
+      'A browser-based virtual piano for expressive music playing with keyboard, mouse, and touch input.',
     fullDescription:
-      'A beautiful, browser-based virtual piano designed to make playing music accessible through an elegant, responsive and immersive experience.',
-    problem: null,
-    solution: null,
+      'Keinote makes expressive piano playing accessible directly in the browser. It combines a virtual 88-key piano with responsive input methods and recording tools for a complete, approachable music-playing experience.',
+    problem:
+      'Dedicated piano hardware and traditional learning tools are not always practical or accessible for quick, expressive playing.',
+    solution:
+      'Keinote brings a virtual piano to the browser, supporting computer keyboard, mouse, touch, sustain, octave controls, instrument selection, and MIDI-style recording without requiring specialized hardware.',
     highlights: [
-      'Interactive virtual piano',
-      'Mouse, touch and physical keyboard support',
-      'Multiple instrument sounds',
-      'Polyphonic audio playback',
-      'Built with the Web Audio API',
+      'Virtual 88-key piano',
+      'Computer keyboard, mouse, and touch input',
+      'Sustain and octave controls',
+      'Metronome and instrument switching',
+      'MIDI recording, playback, and export',
+      'Multiple sampled instruments using Salamander Grand Piano samples',
     ],
-    technologies: ['Web Audio API', 'React', 'TypeScript'],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Web Audio API',
+      'smplr',
+      'Salamander Grand Piano',
+    ],
     thumbnail: {
       fallbackSrc: '/images/projects/keinote.png',
       alt: 'Keinote virtual piano interface',
@@ -62,20 +70,26 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'tlc-vault',
-    index: '01',
     slug: 'tlc-vault',
     name: 'TLC Vault',
     category: 'Developer Tool / Product',
     status: 'live',
     statusLabel: 'Live',
     shortDescription:
-      'Store and access practiced code without repeatedly logging into external accounts on shared computers.',
+      'A private browser workspace for saving and organizing code across computers, especially shared college laboratories.',
     fullDescription:
-      'A platform built for students and developers to store and retrieve practiced code quickly on shared computers without repeatedly signing into external accounts.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
+      'TLC Vault gives students and developers a browser-based place to save and organize programming code, then access that saved work from another computer without depending on personal Google or GitHub accounts.',
+    problem:
+      'Developers often need their code on shared or laboratory computers but should not have to sign in to personal Google or GitHub accounts just to retrieve it.',
+    solution:
+      'TLC Vault provides organized, browser-based code storage accessible across computers, keeping saved programming work available without relying on personal third-party accounts.',
+    highlights: [
+      'Save and organize programming code',
+      'Access saved code from another computer',
+      'Browser-based coding workspace',
+      'Purpose-built for shared college laboratory environments',
+    ],
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Vercel', 'Render'],
     thumbnail: {
       fallbackSrc: '/images/projects/tlc-vault.png',
       alt: 'TLC Vault interface',
@@ -110,20 +124,26 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'gridsift',
-    index: '03',
     slug: 'gridsift',
     name: 'GridSift',
-    category: 'Chrome Extension',
+    category: 'Browser Extension / Developer Tool',
     status: 'live',
     statusLabel: 'Live',
     shortDescription:
-      'A Chrome extension for exporting detected web tables directly into Google Sheets or CSV.',
+      'A Chrome extension that detects tables on webpages and exports the data to CSV or Google Sheets.',
     fullDescription:
-      'A Chrome extension built to detect structured tables on web pages and export them directly into Google Sheets or CSV files.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
+      'GridSift removes manual copying when working with structured data on the web. It detects tables on webpages and provides direct export options for CSV files and Google Sheets.',
+    problem:
+      'Copying and cleaning table data manually from webpages is repetitive and easy to disrupt.',
+    solution:
+      'GridSift detects webpage tables and turns them into usable exports for CSV or Google Sheets in a few simple actions.',
+    highlights: [
+      'Automatic table detection on webpages',
+      'Export detected data to CSV',
+      'Export table data directly to Google Sheets',
+      'Designed to eliminate repetitive manual copying',
+    ],
+    technologies: ['HTML', 'CSS', 'JavaScript'],
     thumbnail: {
       fallbackSrc: '/images/projects/gridsift.png',
       alt: 'GridSift Chrome extension interface',
@@ -159,20 +179,26 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'resee',
-    index: '04',
     slug: 'resee',
     name: 'ReSee',
-    category: 'Browser Experience',
+    category: 'Browser Extension / Productivity',
     status: 'in-development',
     statusLabel: 'Under Development',
     shortDescription:
-      'A content-saving browser experience designed to organize and revisit saved online content.',
+      'An under-development browser extension for saving interesting content and revisiting it from the new-tab experience.',
     fullDescription:
-      'Currently under development — a content-saving browser experience focused on helping users organize and return to saved online content.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
+      'ReSee is under development as a browser-based way to save interesting online content and return to it later. It is designed around the new-tab experience, with support planned for Instagram posts, Instagram Reels, and blog content.',
+    problem:
+      'Useful or interesting online content is easy to lose among tabs, feeds, bookmarks, and saved lists.',
+    solution:
+      'ReSee aims to provide a focused browser experience for keeping saved content accessible and easier to revisit later.',
+    highlights: [
+      'Save Instagram posts',
+      'Save Instagram Reels',
+      'Save blog content',
+      'Revisit saved content from the browser new-tab experience',
+    ],
+    technologies: ['TypeScript', 'IndexedDB', 'Dexie'],
     thumbnail: {
       fallbackSrc: '/images/projects/resee.png',
       alt: 'ReSee browser experience preview',
@@ -207,20 +233,32 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'apoint',
-    index: '05',
     slug: 'apoint',
     name: 'Apoint',
-    category: 'Web Product',
+    category: 'SaaS / Appointment Management',
     status: 'live',
     statusLabel: 'Live',
     shortDescription:
-      'An appointment-booking product connecting users and professionals.',
+      'An appointment-management SaaS platform that connects professionals with customers for scheduling.',
     fullDescription:
-      'An appointment-booking product designed to connect users and professionals through a straightforward scheduling experience.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
+      'Apoint simplifies appointment scheduling for professionals and their customers. It provides a shared management experience for booking appointments and keeping appointment visibility clear.',
+    problem:
+      'Appointment scheduling can be fragmented across manual messages and disconnected calendars, making availability and management difficult for both professionals and customers.',
+    solution:
+      'Apoint provides a centralized appointment-management platform where professionals and customers can arrange and manage appointments through one structured SaaS experience.',
+    highlights: [
+      'Appointment booking',
+      'Appointment visibility for professionals and customers',
+      'Centralized appointment management',
+    ],
+    technologies: [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'bcrypt',
+    ],
     thumbnail: {
       fallbackSrc: '/images/projects/apoint.png',
       alt: 'Apoint appointment product interface',
@@ -254,84 +292,26 @@ export const projectsData: readonly ProjectItem[] = [
     featuredInTLC: true,
   },
   {
-    id: 'ai-agents',
-    index: '06',
-    slug: 'ai-agents',
-    name: 'AI Agents',
-    category: 'Autonomous Agents',
-    status: 'demonstration',
-    statusLabel: 'Development / Demo',
-    shortDescription:
-      'Autonomous Minecraft agents developed as interactive demonstrations: AEGIS and THEO.',
-    fullDescription:
-      'An agent development initiative showcasing two distinct Minecraft autonomous agents — AEGIS and THEO — accompanied by a demonstration recording.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
-    thumbnail: {
-      fallbackSrc: '/images/projects/ai-agents.png',
-      alt: 'AI Agents AEGIS and THEO demonstration',
-      width: 846,
-      height: 490,
-      objectFit: 'contain',
-    },
-    media: [
-      {
-        kind: 'image',
-        id: 'ai-agents-cover',
-        caption: 'AEGIS & THEO autonomous agent demonstration',
-        asset: {
-          fallbackSrc: '/images/projects/ai-agents.png',
-          alt: 'AI Agents AEGIS and THEO demonstration',
-          width: 846,
-          height: 490,
-          objectFit: 'contain',
-        },
-        placeholderLabel: 'AI Agents — AEGIS & THEO Demo',
-        placeholderRatio: '846 / 490',
-      },
-    ],
-    subProducts: [
-      {
-        id: 'aegis',
-        name: 'AEGIS',
-        description: 'Personal Minecraft bodyguard and autonomous agent.',
-        status: 'demonstration',
-      },
-      {
-        id: 'theo',
-        name: 'THEO',
-        description: 'Minecraft building agent.',
-        status: 'demonstration',
-      },
-    ],
-    links: {
-      live: null,
-      demo: 'https://drive.google.com/file/d/1rljdH4twfuf9HWhm1h0YquYMQxVQfSiV/view?usp=sharing',
-      githubBackend: null,
-      githubFrontend: null,
-      chromeStore: null,
-      external: null,
-    },
-    featuredInTLC: true,
-  },
-  {
     id: 'tlc-bot',
-    index: '07',
     slug: 'tlc-bot',
     name: 'TLC Bot',
-    category: 'Community Infrastructure',
+    category: 'Discord Bot / Community Tool',
     status: 'live',
     statusLabel: 'Live',
     shortDescription:
-      'A custom Discord community bot developed under The Last Commit.',
+      'A custom Discord bot built to support communication and community interactions for The Last Commit.',
     fullDescription:
-      'A custom Discord community bot built and operated under The Last Commit.',
-    problem: null,
-    solution: null,
-    highlights: [],
-    technologies: [],
+      'TLC Bot is a community-oriented Discord bot developed for The Last Commit. It supports message-based responses and slash commands, including the /progress interaction for community progress updates.',
+    problem:
+      'Community members need focused, accessible interactions inside The Last Commit Discord server.',
+    solution:
+      'TLC Bot provides lightweight message and slash-command interactions, with progress-related functionality for the community.',
+    highlights: [
+      'Message-based responses through messageCreate events',
+      'Discord slash commands',
+      '/progress command for progress-related interactions',
+    ],
+    technologies: ['Node.js', 'discord.js'],
     thumbnail: {
       fallbackSrc: '/images/projects/tlc-bot.png',
       alt: 'TLC Bot community interface',
@@ -373,3 +353,8 @@ export const getProjectById = (id: string): ProjectItem | undefined =>
 
 export const getProjectBySlug = (slug: string): ProjectItem | undefined =>
   projectsData.find((project) => project.slug === slug);
+
+export const getProjectDisplayNumber = (project: ProjectItem): string => {
+  const position = projectsData.findIndex((item) => item.id === project.id);
+  return position >= 0 ? String(position + 1).padStart(2, '0') : '01';
+};
